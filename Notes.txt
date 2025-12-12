@@ -1,0 +1,121 @@
+Chapter 2: Application Layer
+
+Principles
+We'll focus mostly on client-server model
+server                      client 
+always on                   not olways on (or online)
+per. ip                     dynamic ip
+often in data centers
+
+peer-peer
+- client directly communicate
+- users will both request and provide service 
+    - new users will increase service and demand
+
+Process Communicating
+Process : a program running within a host 
+    - client process: process that initates communication 
+    - server process: process that waits to be contacted 
+
+Sockets 
+- are like doors
+- we can send/recieve messages to/from socket 
+- transport infrastructure will carry the message 
+
+Addressing processes 
+- identifier will include both IP addresses (32 bits) and port number 
+
+Application Layer Protocol:
+
+Message 
+    - type: reqeuest, response
+    - syntax: fields included in message 
+    - semantic or meaning: meaning of info
+    - rules: when and how to process/respond
+
+Transport layer service does an application need:
+    - Data integrity: loss while transporting
+    - timing: latency
+    - throughput - bits/sec (transfer speed): elastic apps can tolerate less 'speed'
+    - security 
+
+Common Apps:
+...
+
+Internet Transport Protocols:
+TCP                         UDP
+reliable transport          none of that 
+flow control                eg. for online multiplayer games 
+congestion
+
+
+Web and HTTP 
+Web pages consists of objects - HTML files - will include more objects like jpeg image, audio file, etc 
+
+Every object in addressable by URL 
+
+someschool.edu
+
+HTTP Overview
+HTTP is hypertext transfer protocol - webs application layer protocol 
+    - client: requests using HTTP, receives web object using HTTP 
+    - Server will respond using HTTP 
+
+HTTP (app layer) uses TCP (transport layer):
+    - client will initate TCP connection to server, using port 80
+    - server will accept the TCP connection 
+    - server is going to responding using the connection 
+    - TCP connection closed
+
+HTTP is stateless: server maintains no info about past client requests - for avoiding complexity 
+
+HTTP Conecction
+
+Non-persistent              Persistent
+One object send over        Many objects can be sent over a single connection 
+a single connection
+
+Non-persistent HTTP:
+Response time = 2RTT + file transmission time 
+In case of persistent = RTT + file transmission time
+
+HTTP request message 
+Request line: method, HTTP version..
+
+Headers: include info baout the client, accepted object, connection type 
+
+Maybe: body 
+
+HTTP Messages:
+GET: 
+    - no body in request
+    - body in response
+    - request for temp of a city
+
+POST: 
+    - body in request
+    - creates new resources in server
+    - add temp of a city
+
+HEAD: 
+    - no body in request
+    - no body in response 
+
+PUT: 
+    - body in request 
+    - modifies or creates new resources
+    - update all data of a city 
+
+HTTP Response status codes:
+
+Maintaining user/server state: cookies:
+    1. cookie header line (e.g., includes sessionID) in HTTP response 
+    2. browser is going to keep the cookie file (sessionID)
+    3. it will include the cookie header in furter requests 
+    4. server will store user info in db
+
+Web Cache:
+works server and client 
+client browser will request to the cache 
+if the cache has that object - it'll return the object 
+if not, it'll request object from the original server and send the response to the client 
